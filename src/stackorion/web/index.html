@@ -51,7 +51,7 @@
     </header>
     <main id="main" tabindex="-1">
       <div id="workbench-view">
-      <section class="intro" aria-labelledby="title">
+      <section class="intro workbench-intro" aria-labelledby="title">
         <div><h1 id="title">运维总览</h1><p class="run-meta"><span data-icon="calendar"></span><time id="observed">等待巡检结果</time><span class="meta-divider"></span><span id="run-status" role="status">加载中</span></p></div>
         <div class="toolbar">
           <label id="mock-control" class="mock-control" hidden><input type="checkbox" id="show-mock" checked>显示模拟数据</label>
@@ -66,7 +66,7 @@
       </section>
       <section class="overview" aria-label="运维状态">
         <div class="overview-grid">
-          <article class="panel overview-card">
+          <article class="panel overview-card overview-priority">
             <header><span class="metric-icon" data-icon="clipboard"></span><h2>待处理事项</h2></header>
             <div id="overview-work" class="overview-value"><strong>—</strong><small>读取中</small></div>
             <a href="#work-items">查看待办<span data-icon="chevron"></span></a>
@@ -133,11 +133,10 @@
         <div id="work-rows"></div>
       </section>
       <section id="websites" class="panel work-items" aria-labelledby="website-title">
-        <header class="panel-title">
+        <header class="panel-title monitor-heading">
           <div><h2 id="website-title" tabindex="-1">网站监控</h2><p id="website-status" role="status"></p></div>
-          <span class="panel-symbol" data-icon="activity"></span>
+          <a class="monitor-settings-link" href="#website-settings">网站监控设置<span data-icon="chevron"></span></a>
         </header>
-        <a class="monitor-settings-link" href="#website-settings">网站监控设置</a>
         <div id="website-controls" class="website-controls" hidden>
           <label class="scenario">已登记 URL <select id="website-target"></select></label>
           <label id="website-scenario-control" class="scenario" hidden>演示结果
@@ -163,11 +162,12 @@
         </details>
       </section>
       <section id="servers" class="panel work-items" aria-labelledby="host-title">
-        <header class="panel-title">
+        <header class="panel-title monitor-heading">
           <div><h2 id="host-title" tabindex="-1">服务器监控</h2><p id="host-status" role="status"></p></div>
-          <div class="host-heading-mark"><span id="host-type" class="pill" hidden></span><span class="panel-symbol" data-icon="server"></span></div>
+          <div class="monitor-heading-actions"><span id="host-type" class="pill" hidden></span>
+            <a class="monitor-settings-link" href="#host-settings">服务器监控设置<span data-icon="chevron"></span></a>
+          </div>
         </header>
-        <a class="monitor-settings-link" href="#host-settings">服务器监控设置</a>
         <div class="host-toolbar">
           <div id="host-controls" class="website-controls" hidden>
             <label class="scenario">已登记服务器 <select id="host-target"></select></label>
@@ -347,7 +347,7 @@
       </details>
       </section>
       <section id="website-settings" class="panel work-items" aria-labelledby="website-settings-title">
-        <header class="panel-title"><h2 id="website-settings-title">网站监控设置</h2></header>
+        <header class="panel-title"><h2 id="website-settings-title" tabindex="-1">网站监控设置</h2></header>
         <details id="website-registration" class="monitor-registration" hidden>
           <summary>添加网站</summary>
           <form id="website-registration-form" method="post" action="/api/website-monitors">
@@ -395,7 +395,7 @@
           </form>
       </section>
       <section id="host-settings" class="panel work-items" aria-labelledby="host-settings-title">
-        <header class="panel-title"><h2 id="host-settings-title">服务器监控设置</h2></header>
+        <header class="panel-title"><h2 id="host-settings-title" tabindex="-1">服务器监控设置</h2></header>
         <details id="host-registration" class="monitor-registration">
           <summary id="host-registration-label">添加服务器监控</summary>
           <form id="host-registration-form" method="post" aria-labelledby="host-registration-label" hidden>

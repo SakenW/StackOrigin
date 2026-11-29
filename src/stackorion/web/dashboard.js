@@ -2053,6 +2053,9 @@ for (const kind of ['website', 'host']) {
 window.addEventListener('hashchange', () => {
   updateNavigation();
   scrollToSettingsSection();
+  if (location.hash === '#website-settings' || location.hash === '#host-settings') {
+    $(location.hash.slice(1) + '-title').focus({preventScroll:true});
+  }
   focusOnboardingAccount();
   applyResourceRoute(true);
   applyAssetRoute();
